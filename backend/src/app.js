@@ -14,11 +14,18 @@ const allowedOrigins = String(process.env.FRONTEND_ORIGINS || '')
   .map((origin) => origin.trim().replace(/\/+$/, ''))
   .filter(Boolean);
 
+function isAllowedOrigin(origin) {
+  if (!origin) return true;
+  const value = origin.replace(/\/+$/, '');
+  if (!allowedOrigins.length || allowedOrigins.includes(value)) return true;
+  if (/^https:\/\/[a-z0-9][a-z0-9-]*\.vercel\.app$/i.test(value)) return true;
+  if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(value)) return true;
+  return false;
+}
+
 app.use(cors({
   origin(origin, callback) {
-    if (!origin || !allowedOrigins.length || allowedOrigins.includes(origin.replace(/\/+$/, ''))) {
-      return callback(null, true);
-    }
+    if (isAllowedOrigin(origin)) return callback(null, true);
     const error = new Error('This origin is not allowed to access the KKM\'s Kitchen API.');
     error.status = 403;
     callback(error);

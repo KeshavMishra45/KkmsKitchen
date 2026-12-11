@@ -56,7 +56,7 @@ button { cursor: pointer; }
 .cart-count { display: inline-grid; place-items: center; min-width: 21px; height: 21px; margin-left: 5px; padding: 0 5px; border-radius: 999px; color: #fff; background: var(--brand); font-size: 10px; font-weight: 700; }
 .menu-toggle { display: none; place-items: center; width: 40px; height: 40px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
 .menu-toggle span { display: block; width: 18px; height: 1.7px; margin: 2.6px 0; border-radius: 2px; background: var(--ink); }
-.nav-backdrop { position: fixed; inset: 0; z-index: 89; background: rgba(27, 24, 20, .48); backdrop-filter: blur(2px); }
+.nav-backdrop { position: fixed; inset: 0; z-index: 10; background: rgba(27, 24, 20, .48); backdrop-filter: blur(2px); }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 22px; border-radius: 999px; border: 1px solid transparent; font-weight: 700; font-size: 14px; transition: .2s ease; }
 .btn-primary { color: #fff; background: var(--brand); box-shadow: 0 8px 20px rgba(180, 75, 45, .22); }
