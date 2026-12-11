@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin | KKM's Kitchen</title>
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <section class="login-screen" id="loginScreen">
+    <div class="login-art">
+      <a class="brand login-brand" href="/"><img class="brand-logo" src="/logo.svg" alt="" width="36" height="36" /><span>KKM's <em>Kitchen</em></span></a>
+      <div>
+        <span class="eyebrow">Private kitchen</span>
+        <h1>Your kitchen,<br />your control.</h1>
+        <p>Manage the menu, refresh pricing and keep every dish exactly how you want it.</p>
+      </div>
+      <small>© 2026 KKM's Kitchen</small>
+    </div>
+    <div class="login-form-wrap">
+      <form class="login-form" id="loginForm">
+        <span class="eyebrow">Admin access</span>
+        <h2>Welcome back</h2>
+        <p class="login-subtitle">Sign in to manage your restaurant menu.</p>
+        <label>Email address<input id="loginEmail" type="email" value="admin@restaurant.com" autocomplete="username" required /></label>
+        <label>Password<input id="loginPassword" type="password" value="admin123" autocomplete="current-password" required /></label>
+        <p class="form-error" id="loginError" hidden></p>
+        <button class="btn btn-primary login-btn" id="loginBtn" type="submit">Sign in to dashboard</button>
+        <div class="demo-credentials"><strong>Demo account</strong><span>admin@restaurant.com</span><span>admin123</span></div>
+        <a class="back-link" href="/">← Back to KKM's Kitchen</a>
+      </form>
+    </div>
+  </section>
+
+  <div class="admin-shell" id="adminShell" hidden>
+    <aside class="sidebar">
+      <a class="brand sidebar-brand" href="/"><img class="brand-logo" src="/logo.svg" alt="" width="36" height="36" /><span>KKM's <em>Kitchen</em></span></a>
+      <span class="sidebar-label">Workspace</span>
+      <nav>
+        <a href="#overview" class="active">Overview</a>
+        <a href="#dishes">Menu items</a>
+        <a href="#add-dish" id="addDishNav">Add new dish</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a href="/" target="_blank">View storefront ↗</a>
+        <button id="logoutBtn">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-header">
+        <div>
+          <button class="mobile-menu" id="adminMenuToggle" aria-label="Toggle sidebar">☰</button>
+          <span class="eyebrow">Dashboard</span>
+          <h1 id="pageTitle">Good afternoon, Chef</h1>
+        </div>
+        <div class="admin-profile"><span>AD</span><div><strong>Administrator</strong><small id="adminEmail">admin@restaurant.com</small></div></div>
+      </header>
+
+      <section class="stats-grid" id="overview">
+        <article><span class="stat-icon">▤</span><div><small>Total dishes</small><strong id="totalDishes">0</strong></div></article>
+        <article><span class="stat-icon green">✓</span><div><small>Available now</small><strong id="availableDishes">0</strong></div></article>
+        <article><span class="stat-icon gold">%</span><div><small>Active offers</small><strong id="activeOffers">0</strong></div></article>
+        <article><span class="stat-icon">₹</span><div><small>Avg. selling price</small><strong id="averagePrice">₹0</strong></div></article>
+      </section>
+
+      <section class="panel" id="dishes">
+        <div class="panel-heading">
+          <div><h2>Menu items</h2><p>Update showcase and selling prices instantly.</p></div>
+          <div class="panel-actions">
+            <input id="adminSearch" type="search" placeholder="Search dishes..." aria-label="Search dishes" />
+            <button class="btn btn-primary" id="openAddDish">+ Add dish</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Dish</th><th>Category</th><th>Showcase price</th><th>Selling price</th><th>Discount</th><th>Status</th><th></th></tr></thead>
+            <tbody id="dishTableBody"></tbody>
+          </table>
+        </div>
+        <div class="table-empty" id="tableEmpty" hidden>No dishes match your search.</div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="dishModal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-heading">
+        <div><span class="eyebrow">Menu editor</span><h2 id="modalTitle">Add new dish</h2></div>
+        <button class="icon-btn" data-close-modal aria-label="Close">×</button>
+      </div>
+      <form id="dishForm">
+        <input type="hidden" id="dishId" />
+        <div class="form-grid">
+          <label class="full">Dish name<input id="dishName" required maxlength="80" placeholder="e.g. Wild Mushroom Risotto" /></label>
+          <label>Category<input id="dishCategory" required list="categorySuggestions" placeholder="e.g. Main Course" /></label>
+          <div class="form-field full">
+            <span class="field-label">Dish photo</span>
+            <div class="image-upload">
+              <div class="image-preview" id="dishImagePreview">
+                <img id="dishImagePreviewImg" alt="Dish preview" hidden />
+                <span id="dishImagePlaceholder">No photo yet</span>
+              </div>
+              <div class="image-upload-controls">
+                <label class="upload-button">Upload from device<input id="dishImageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" hidden /></label>
+                <small id="dishImageName">JPG, PNG, WEBP or GIF up to 4 MB. Stored in MongoDB Atlas.</small>
+                <input id="dishImage" type="url" placeholder="...or paste an image URL" />
+                <button type="button" class="remove-image" id="dishImageRemove">Remove photo</button>
+              </div>
+            </div>
+          </div>
+          <datalist id="categorySuggestions"></datalist>
+          <label class="full">Description<textarea id="dishDescription" rows="3" maxlength="240" placeholder="A short, appetising description..."></textarea></label>
+          <label>Showcase price (₹)<input id="dishMrp" type="number" min="0" step="1" required placeholder="499" /><small>Original price — shown with a strike-through.</small></label>
+          <label>Selling price (₹)<input id="dishPrice" type="number" min="0" step="1" required placeholder="399" /><small>Final price your guests pay.</small></label>
+          <div class="discount-preview full" id="discountPreview"><span>Discount preview</span><strong>Enter both prices</strong></div>
+          <label class="check-label"><input id="dishVeg" type="checkbox" checked /><span>Vegetarian</span></label>
+          <label class="check-label"><input id="dishAvailable" type="checkbox" checked /><span>Available on menu</span></label>
+          <label class="check-label"><input id="dishFeatured" type="checkbox" /><span>Chef’s pick</span></label>
+        </div>
+        <p class="form-error" id="dishFormError" hidden></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveDishBtn">Save dish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal confirm-modal" id="deleteModal" hidden>
+    <div class="modal-backdrop" data-close-delete></div>
+    <div class="confirm-card" role="alertdialog" aria-modal="true">
+      <span class="confirm-icon">!</span>
+      <h2>Delete this dish?</h2>
+      <p id="deleteMessage">This action cannot be undone.</p>
+      <div class="modal-actions"><button class="btn btn-outline" data-close-delete>Keep dish</button><button class="btn btn-danger" id="confirmDelete">Delete dish</button></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/config.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

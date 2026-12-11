@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Deployment
+.vercel/
+**/.vercel/
+
+# Build output and logs
+dist/
+coverage/
+*.log
+npm-debug.log*
+
+# Local data and OS files
+backend/data/
+.DS_Store
+Thumbs.db
